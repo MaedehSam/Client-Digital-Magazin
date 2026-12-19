@@ -50,6 +50,7 @@
     .col-title::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: 4px; }
     .sci .col-title::after { background: var(--sci-accent); } .soc .col-title::after { background: var(--soc-accent); } .cul .col-title::after { background: var(--cul-accent); } .pub .col-title::after { background: var(--pub-accent); }
 
+    /* حالت پیش‌فرض برای دسکتاپ: لیست ستونی */
     .subtopics-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .subtopic-item a { display: flex; align-items: center; gap: 10px; padding: 11px 13px; background: #f8fafc; border-radius: 12px; text-decoration: none; color: #334155; font-weight: 700; font-size: 0.9rem; border: 1px solid #edf2f7; transition: all 0.25s ease; }
     .subtopic-item a:hover { background: #ffffff; transform: translateX(-5px); border-color: currentColor; }
@@ -73,8 +74,51 @@
     .pub .all-articles-btn { background: var(--pub-light); color: var(--pub-primary); border: 1px solid rgba(124, 58, 237, 0.2); }
     .pub .all-articles-btn:hover { background: var(--pub-primary); color: #ffffff; transform: translateY(-2px); }
 
-    @media (max-width: 1024px) { .magazine-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .magazine-grid { grid-template-columns: 1fr; } }
+    /* تبلت و لپ‌تاپ‌های کوچک */
+    @media (max-width: 1024px) { 
+      .magazine-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } 
+    }
+
+    /* نسخه گوشی و موبایل (کاملاً اختصاصی و ۲ ستونه) */
+    @media (max-width: 640px) {
+      .header-container { padding: 0 12px; margin: 15px auto 25px auto; }
+      .banner-img { height: 260px; }
+      .banner-title { font-size: 1.45rem; }
+      .banner-subtitle { font-size: 0.88rem; }
+      .banner-overlay { padding: 18px 14px; }
+
+      .magazine-grid { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+        padding: 0 14px; 
+      }
+
+      .card-body { padding: 18px 14px; }
+      .card-footer-btn { padding: 0 14px 18px 14px; }
+
+      /* زیرموضوع‌ها در موبایل: ۲ تا ۲ تا کنار هم */
+      .subtopics-list { 
+        display: grid !important; 
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 8px !important; 
+      }
+
+      .subtopic-item { display: flex; }
+
+      .subtopic-item a { 
+        width: 100%;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        padding: 10px 8px !important;
+        font-size: 0.8rem !important;
+        line-height: 1.35 !important;
+        min-height: 54px !important; /* یکدست و شکیل در دو ردیف */
+      }
+
+      .bullet-dot { width: 6px; height: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -97,34 +141,29 @@
         <div class="card-header-art">
           <div class="art-deco-bg"></div>
           <div class="icon-badge">
-           <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- لبه دهانه ارلن -->
-  <path d="M9 3h6"></path>
-  <!-- بدنه بیرونی ارلن -->
-  <path d="M10 3v4.5l-5.3 9.3A2 2 0 0 0 6.4 20h11.2a2 2 0 0 0 1.7-3.2L14 7.5V3"></path>
-  <!-- سطح مایع صاف و شیک داخل ارلن -->
-  <line x1="7" y1="14.5" x2="17" y2="14.5"></line>
-</svg>
-
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v4.5l-5.3 9.3A2 2 0 0 0 6.4 20h11.2a2 2 0 0 0 1.7-3.2L14 7.5V3"></path>
+              <line x1="7" y1="14.5" x2="17" y2="14.5"></line>
+            </svg>
           </div>
         </div>
         <div class="card-body">
           <h2 class="col-title">عـلـمـی</h2>
           <ul class="subtopics-list">
             <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>آخرین دستاوردهای پزشکی</a></li>
-           <li class="subtopic-item"><a href="categories/category-science.html"><span class="bullet-dot"></span>فناوری و سلامت دیجیتال</a></li>
+            <li class="subtopic-item"><a href="categories/category-science.html"><span class="bullet-dot"></span>فناوری و سلامت دیجیتال</a></li>
             <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>هوش مصنوعی در پزشکی</a></li>
             <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>سلامت و پیشگیری</a></li>
           </ul>
         </div>
       </div>
       <div class="card-footer-btn">
-        <a href="#" class="all-articles-btn">
-    مشاهده تمام مقالات علمی←
-</a>
+        <a href="#" class="all-articles-btn">مشاهده تمام مقالات علمی ←</a>
       </div>
     </section>
-    <!-- ۳. ستون فرهنگی -->
+
+    <!-- ۲. ستون فرهنگی -->
     <section class="category-column cul">
       <div>
         <div class="card-header-art">
@@ -148,7 +187,7 @@
       </div>
     </section>
 
-    <!-- ۲. ستون اجتماعی -->
+    <!-- ۳. ستون اجتماعی -->
     <section class="category-column soc">
       <div>
         <div class="card-header-art">
@@ -172,21 +211,17 @@
       </div>
     </section>
 
-    
-
     <!-- ۴. ستون عمومی -->
     <section class="category-column pub">
       <div>
         <div class="card-header-art">
           <div class="art-deco-bg"></div>
           <div class="icon-badge">
-           <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-
-  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff"></polygon>
-  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-</svg>
-
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
           </div>
         </div>
         <div class="card-body">
