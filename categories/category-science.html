@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقالات فناوری و سلامت دیجیتال</title>
+    <!-- لود فونت استاندارد وزیرمتن برای هماهنگی کامل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #f0f4f9;
+            --bg-card: #ffffff;
+            --primary: #0284c7;
+            --primary-glow: #0ea5e9;
+            --text-dark: #0f172a;
+            --text-regular: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+            --shadow-vivid: 0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-regular);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* هدر صفحه دسته */
+        .category-hero {
+            background: radial-gradient(circle at 80% 20%, #e0f2fe 0%, #f0f9ff 40%, #f0f4f9 100%);
+            padding: 50px 20px 40px;
+            border-bottom: 2px solid #e0f2fe;
+            text-align: center;
+        }
+
+        .category-hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .back-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1.5px solid #bae6fd;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .back-nav:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin: 10px 0 15px;
+        }
+
+        .category-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* گرید یا لیست کارت‌های مقالات */
+        .cards-container {
+            max-width: 860px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+            display: grid;
+            gap: 30px;
+        }
+
+        /* کارت مقاله شامل تصویر کاور در بالا */
+        .article-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-vivid);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 30px -5px rgba(2, 132, 199, 0.2);
+        }
+
+        /* بخش تصویر کاور مقاله */
+        .card-image-wrap {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #e2e8f0;
+            position: relative;
+        }
+
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .article-card:hover .card-image-wrap img {
+            transform: scale(1.03);
+        }
+
+        /* محتوای متنی کارت */
+        .card-content {
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: right;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            background: #e0f2fe;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .card-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .card-excerpt {
+            font-size: 1.02rem;
+            color: var(--text-regular);
+            margin: 0;
+            line-height: 1.75;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid #f1f5f9;
+            padding-top: 16px;
+            margin-top: 6px;
+        }
+
+        .read-more-link {
+            color: var(--primary);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s ease;
+        }
+
+        .article-card:hover .read-more-link {
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="category-hero">
+        <div class="category-hero-inner">
+            <a href="../index.html" class="back-nav">
+                <span>← بازگشت به صفحه اصلی</span>
+            </a>
+            <h1 class="category-title">فناوری و سلامت دیجیتال</h1>
+            <p class="category-desc">مجموعه‌ای از تازه‌ترین مقالات پیرامون نوآوری‌های پزشکی، تجهیزات نوین و علوم اعصاب</p>
+        </div>
+    </header>
+
+    <main class="cards-container">
+        <!-- کارت مقاله هدست درمان افسردگی همراه با عکس کاور -->
+        <a href="../Articles/article-headset.html" class="article-card">
+            <div class="card-image-wrap">
+                <img src="../Photos/headset1.jpg" alt="هدست فلو نوروساینس برای درمان افسردگی">
+            </div>
+            <div class="card-content">
+                <span class="card-tag">علوم اعصاب و تجهیزات پزشکی</span>
+                <h2 class="card-title">آیا این «هدست» می‌تواند «افسردگی» را درمان کند؟</h2>
+                <p class="card-excerpt">بررسی تخصصی هدست‌های تحریک مغزی خانگی (tDCS)، نتایج کارآزمایی‌های بالینی فاز ۲ و دیدگاه موافقان و منتقدان این فناوری نوین.</p>
+                <div class="card-footer">
+                    <span>مطالعه گزارش کامل</span>
+                    <span class="read-more-link">مشاهده مقاله ←</span>
+                </div>
+            </div>
+        </a>
+    </main>
+
+</body>
+</html>

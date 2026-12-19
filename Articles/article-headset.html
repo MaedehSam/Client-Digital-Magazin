@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آیا این «هدست» می‌تواند «افسردگی» را درمان کند؟</title>
+    <!-- لود فونت پرطرفدار و استاندارد فارسی وزیرمتن برای هماهنگی کامل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* پالت رنگی زنده، پرانرژی و جذاب */
+            --bg-page: #f0f4f9;
+            --bg-card: #ffffff;
+            --primary: #0284c7;
+            --primary-glow: #0ea5e9;
+            --primary-deep: #0369a1;
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --text-dark: #0f172a;
+            --text-regular: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+            --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            --shadow-vivid: 0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+            --shadow-glow: 0 0 20px rgba(14, 165, 233, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-regular);
+            margin: 0;
+            padding: 0;
+            line-height: 2;
+            letter-spacing: -0.2px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* نوار اسکرول نئونی بالای صفحه */
+        #read-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to left, #06b6d4, #0284c7, #4f46e5);
+            width: 0%;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(6, 182, 212, 0.6);
+            transition: width 0.1s ease-out;
+        }
+
+        /* هدر پر انرژی با گرادیانت ملایم و زنده */
+        .article-hero {
+            background: radial-gradient(circle at 80% 20%, #e0f2fe 0%, #f0f9ff 40%, #f0f4f9 100%);
+            padding: 55px 20px 45px;
+            border-bottom: 2px solid #e0f2fe;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .back-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            background: #ffffff;
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1.5px solid #bae6fd;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .back-nav:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateX(4px);
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin: 10px 0 20px;
+            line-height: 1.45;
+        }
+
+        .hero-lead {
+            font-size: 1.18rem;
+            font-weight: 400;
+            color: #475569;
+            margin: 0;
+            line-height: 1.85;
+            border-right: 4px solid var(--accent-cyan);
+            padding-right: 15px;
+        }
+
+        /* ظرف اصلی متن */
+        .content-wrap {
+            max-width: 860px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        /* کارت‌های آماری سرزنده */
+        .stats-deck {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 35px 0 45px;
+        }
+
+        .stat-box {
+            background: var(--gradient-card);
+            border: 1.5px solid #e0f2fe;
+            border-radius: 16px;
+            padding: 22px 16px;
+            text-align: center;
+            box-shadow: var(--shadow-vivid);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            border-color: #7dd3fc;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 4px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-desc {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        p {
+            margin-bottom: 24px;
+            font-size: 1.08rem;
+            text-align: justify;
+            color: #1e293b;
+        }
+
+        /* فریم اختصاصی تصاویر سه گانه */
+        .img-block {
+            margin: 45px 0;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-vivid);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .img-block:hover {
+            border-color: #38bdf8;
+            transform: scale(1.01);
+        }
+
+        .img-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #0369a1;
+            padding: 14px 18px;
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-top: 1px solid #bae6fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* گالری مقایسه‌ای تصاویر دوم و سوم */
+        .images-side-by-side {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 45px 0;
+        }
+
+        .images-side-by-side .img-block {
+            margin: 0;
+        }
+
+        /* باکس نقل‌قول جذاب و شاداب */
+        .quote-callout {
+            position: relative;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+            border-right: 6px solid #10b981;
+            padding: 26px 28px;
+            border-radius: 14px;
+            margin: 45px 0;
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.15);
+        }
+
+        .quote-text {
+            font-size: 1.12rem;
+            font-weight: 500;
+            color: #065f46;
+            line-height: 1.95;
+            margin: 0 0 14px;
+        }
+
+        .quote-author {
+            font-weight: 800;
+            color: #047857;
+            font-size: 0.98rem;
+            text-align: left;
+            margin: 0;
+        }
+
+        /* تیترهای بخش‌ها با خط دیزاین مدرن */
+        .section-header {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 50px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #bae6fd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 6px;
+        }
+
+        /* پنل درصد بهبودی بالینی */
+        .chart-panel {
+            background: #ffffff;
+            border: 2px solid #e0f2fe;
+            border-radius: 18px;
+            padding: 30px;
+            margin: 45px 0;
+            box-shadow: var(--shadow-vivid);
+        }
+
+        .chart-header {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar-group {
+            margin-bottom: 24px;
+        }
+
+        .bar-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .bar-outer {
+            height: 22px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            padding: 2px;
+        }
+
+        .bar-inner {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bar-flow {
+            background: linear-gradient(90deg, #38bdf8, #0284c7, #2563eb);
+            box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);
+        }
+
+        .bar-placebo {
+            background: linear-gradient(90deg, #cbd5e1, #94a3b8);
+        }
+
+        /* جدول مقایسه مدرن */
+        .table-container {
+            overflow-x: auto;
+            margin: 40px 0;
+            border-radius: 16px;
+            border: 2px solid #e0f2fe;
+            box-shadow: var(--shadow-vivid);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            min-width: 500px;
+        }
+
+        .compare-table th {
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: #0369a1;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: right;
+            border-bottom: 2px solid #bae6fd;
+        }
+
+        .compare-table td {
+            padding: 16px 20px;
+            font-size: 0.98rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        .compare-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* آکاردئون‌ها */
+        .accordion-stack {
+            margin: 40px 0;
+            border: 2px solid #e0f2fe;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: var(--shadow-vivid);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-trigger {
+            padding: 20px 24px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .accordion-trigger:hover {
+            background: #f0f9ff;
+            color: var(--primary);
+        }
+
+        .accordion-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.9;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            background: #f8fafc;
+        }
+
+        .accordion-item.open .accordion-body {
+            padding: 20px 24px;
+            max-height: 300px;
+        }
+
+        /* کارت جمع‌بندی طلایی و شاد */
+        .note-card {
+            background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%);
+            border-right: 6px solid #f59e0b;
+            padding: 22px 26px;
+            border-radius: 14px;
+            margin-top: 45px;
+            font-size: 1.05rem;
+            color: #854d0e;
+            box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.15);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نوار پیشرفت مطالعه در بالا -->
+    <div id="read-progress"></div>
+
+    <header class="article-hero">
+        <div class="hero-inner">
+            <a href="category-science.html" class="back-nav">
+                <span>← بازگشت به مقالات فناوری و سلامت دیجیتال</span>
+            </a>
+            <br>
+            <span class="hero-badge">نوآوری پزشکی و علوم اعصاب</span>
+            <h1 class="hero-title">آیا این «هدست» می‌تواند «افسردگی» را درمان کند؟</h1>
+            <p class="hero-lead">سازندگان دستگاهی که امواج الکتریکی کوچکی به مغز وارد می‌کند، این فناوری را یک درمان انقلابی برای سلامت روان معرفی می‌کنند، اما برخی افراد نسبت به آن شک و تردید دارند.</p>
+        </div>
+    </header>
+
+    <main class="content-wrap">
+
+        <!-- کارت‌های کلیدی آمار بالینی -->
+        <div class="stats-deck">
+            <div class="stat-box">
+                <div class="stat-value">۱۷۴</div>
+                <div class="stat-desc">بیمار در آزمایش بالینی فاز ۲</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">۱۰ هفته</div>
+                <div class="stat-desc">طول دوره درمان بالینی Flow</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">۴۵٪</div>
+                <div class="stat-desc">بهبودی در گروه درمان فعال</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">۲۲٪</div>
+                <div class="stat-desc">بهبودی در گروه دارونما</div>
+            </div>
+        </div>
+
+        <p>شرکت فلو (Flow) ادعا می‌کند که می‌تواند به بیشتر مردم کمک کند تا از افسردگی بهبود یابند. این شرکت سوئدی در یک سال گذشته با معرفی دستگاهی که کارش «تحریک مغزی نوآورانه» است و بیماران می‌توانند آن را در خانه خود استفاده کنند، خبرساز شده است.</p>
+
+        <p>به گزارش فرادید، کاربران شرکت فلو یک هدست دریافت می‌کنند که امواج الکتریکی کوچکی به ناحیه‌ای از مغز وارد می‌کند که به آن «قشر پشتی جانبی پیش‌پیشانی» می‌گویند. این ناحیه با تصمیم‌گیری، انگیزه، برنامه‌ریزی و حافظه کاری مرتبط است، عملکردهایی که در افسردگی دچار اختلال می‌شوند.</p>
+
+        <!-- عکس اول: هدست روی سر یا محصول اصلی -->
+        <div class="img-block">
+            <img src="../Photos/headset1.jpg" alt="هدست فلو نوروساینس برای درمان افسردگی">
+            <div class="img-caption">
+                <span>📷</span> هدست فلو نوروساینس (The Flow Neuroscience headset)
+            </div>
+        </div>
+
+        <p>به گفته الکس اونیل، روانپزشکی که در زمینه درمان‌های تعدیل عصبی برای افسردگی تخصص دارد، این ایده از تحقیقاتی نشأت گرفته که نشان دادند علائم افسردگی به اتصال ضعیف نورون‌ها در یک طرف مغز مربوط است. اونیل به مطالعاتی اشاره می‌کند که از تصویربرداری مغزی با استفاده از تکنیک برش‌نگاری با گسیل پوزیترون (PET) استفاده کرده‌اند و نشان داده‌اند الگوی استفاده از گلوکز در مغز افراد افسرده با افراد غیرافسرده متفاوت است.</p>
+
+        <!-- نقل قول برجسته دکتر اونیل -->
+        <div class="quote-callout">
+            <p class="quote-text">«اگر مغز فرد غیر افسرده را نگاه کنید، استفاده از گلوکز در هر دو طرف مغز برابر است. اما اگر مغز فرد افسرده را نگاه کنید، به نظر می‌رسد طرف چپ هیچ فعالیتی ندارد و طرف راست، اغلب بیش‌فعال است. بنابراین این ایده مطرح شد که افسردگی ممکن است به عدم‌اتصال نورون‌ها در طرف چپ مغز مربوط باشد که شاید بتوانیم راه‌حلی برای آن پیدا کنیم.»</p>
+            <p class="quote-author">— دکتر الکس اونیل (روانپزشک متخصص تعدیل عصبی)</p>
+        </div>
+
+        <p>این مفهوم سبب شد روشی به نام تحریک مغناطیسی برون‌جمجمه‌ای تکراری (rTMS) ایجاد شود که از میدان‌های مغناطیسی برای تحریک همزمان طرف چپ مغز و مهار طرف راست استفاده می‌کند. در ایالات متحده، دستگاه‌ها و پروتکل‌های rTMS تاییدیه‌های لازم برای درمان افسردگی را دریافت کرده‌اند و در آزمایش‌های بالینی در انواع بیماران مبتلا به افسردگی خفیف تا شدید، نتایج مثبت بوده است. اما در بریتانیا به دلیل هزینه‌های بالای خرید دستگاه‌ها و تأسیس مراکز درمانی خاص محدود باقی مانده است.</p>
+
+        <!-- عکس دوم: زاویه و کاربری دستگاه -->
+        <div class="img-block">
+            <img src="../Photos/headset2.jpg" alt="نحوه قرارگیری الکترودها و هدست تحریک مغزی">
+            <div class="img-caption">
+                <span>⚡</span> مکانیزم عملکرد الکترودها و ناحیه قشر پشتی جانبی پیش‌پیشانی
+            </div>
+        </div>
+
+        <h2 class="section-header">تکنولوژی Flow و تحریک جریان مستقیم برون‌جمجمه‌ای (tDCS)</h2>
+
+        <p>تکنولوژی Flow نمونه‌ای از فناوری مشابهی به نام تحریک جریان مستقیم برون‌جمجمه‌ای (tDCS) است که تلاش می‌کند همان اثرات rTMS را با استفاده از جریان‌های الکتریکی کم‌قدرت به مغز ایجاد کند، نه میدان‌های مغناطیسی. چون این روش ایمن‌تر است، بیماران می‌توانند خودشان آن را در خانه استفاده کنند و این ویژگی آن را بسیار مقرون به صرفه‌تر می‌کند.</p>
+
+        <!-- نمودار تعاملی نتایج بالینی فاز ۲ -->
+        <div class="chart-panel">
+            <div class="chart-header">
+                <span>📊</span> کارآزمایی بالینی فاز ۲ (اکتبر ۲۰۲۴ با ۱۷۴ شرکت‌کننده)
+            </div>
+            
+            <div class="bar-group">
+                <div class="bar-meta">
+                    <span>گروه تحت درمان با هدست فعال Flow</span>
+                    <strong style="color: #0284c7;">۴۵٪ بهبودی قطعی</strong>
+                </div>
+                <div class="bar-outer">
+                    <div class="bar-inner bar-flow" style="width: 45%;"></div>
+                </div>
+            </div>
+
+            <div class="bar-group">
+                <div class="bar-meta">
+                    <span>گروه کنترل و دارونما (دستگاه غیرفعال)</span>
+                    <strong style="color: #64748b;">۲۲٪ بهبودی</strong>
+                </div>
+                <div class="bar-outer">
+                    <div class="bar-inner bar-placebo" style="width: 22%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول مقایسه کامل و مرتب -->
+        <div class="table-container">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>ویژگی و شاخص</th>
+                        <th>فناوری کلینیکی rTMS</th>
+                        <th>فناوری خانگی tDCS (هدست Flow)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>نوع محرک عصبی</strong></td>
+                        <td>میدان‌های شدید مغناطیسی</td>
+                        <td>جریان‌های الکتریکی ضعیف و مستقیم</td>
+                    </tr>
+                    <tr>
+                        <td><strong>محل استفاده بیمار</strong></td>
+                        <td>تنها در مراکز درمانی و کلینیک</td>
+                        <td>به صورت کاملاً مستقل و ایمن در خانه</td>
+                    </tr>
+                    <tr>
+                        <td><strong>هزینه و سهولت دسترسی</strong></td>
+                        <td>بسیار گران‌قیمت با دسترسی محدود</td>
+                        <td>مقرون‌به‌صرفه، دردسترس و اشتراکی</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- عکس سوم: پکیجینگ و نرم‌افزار یا نمای سوم دستگاه -->
+        <div class="img-block">
+            <img src="../Photos/headset3.jpg" alt="طراحی و متعلقات هدست فلو نوروساینس">
+            <div class="img-caption">
+                <span>🧠</span> اپلیکیشن همراه و کنترل جلسات درمانی با هدست هوشمند
+            </div>
+        </div>
+
+        <h2 class="section-header">داده‌های متناقض و دیدگاه متخصصان مستقل</h2>
+
+        <p>در سرتاسر شبکه‌های اجتماعی و انجمن‌های آنلاین، گزارش‌های زیادی از افرادی منتشر شده که توضیح می‌دهند این درمان به بهبود علائم‌شان کمک کرده است. فرانک پادبرگ، استاد روانپزشکی و روان‌درمانی در بیمارستان دانشگاه LMU مونیخ می‌گوید که نباید این گزارش‌های فردی را نادیده گرفت، اما اذعان می‌کند ارزیابی یک فناوری بر اساس روایت‌های فردی کار دشواری است.</p>
+
+        <p>پادبرگ و نورد توضیح می‌دهند آزمایش بالینی شرکت Flow نتایج مثبتی داشته، اما سایر آزمایش‌های مستقل tDCS برای افسردگی اثرات کمی نشان دادند. وقتی خود پادبرگ آزمایشی شش هفته‌ای از درمان tDCS را در سال ۲۰۲۳ رهبری کرد، نتایج هیچ کاهش معناداری در علائم افسردگی بین دستگاه‌های فعال و غیرفعال tDCS نشان نداد.</p>
+
+        <!-- آکاردئون تعاملی پرسش‌های متداول -->
+        <div class="accordion-stack">
+            <div class="accordion-item">
+                <div class="accordion-trigger">
+                    <span>چرا آزمایش‌های بالینی مختلف به نتایج یکسانی نرسیده‌اند؟</span>
+                    <span class="accordion-icon">▾</span>
+                </div>
+                <div class="accordion-body">
+                    مطالعه ۱۰ هفته‌ای شرکت فلو نرخ ۴۵ درصدی بهبودی را ثبت کرد، اما مطالعه مستقل ۶ هفته‌ای پروفسور پادبرگ در سال ۲۰۲۳ تفاوت معناداری بین دارونما و دستگاه فعال پیدا نکرد. تفاوت در طول دوره درمان و ویژگی‌های بیولوژیک بیماران از دلایل احتمالی این تناقض است.
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-trigger">
+                    <span>دیدگاه نهایی جامعه پزشکی درباره این هدست چیست؟</span>
+                    <span class="accordion-icon">▾</span>
+                </div>
+                <div class="accordion-body">
+                    پژوهشگران معتقدند این فناوری می‌تواند در نقش یک درمان کمکی در کنار داروها یا روان‌درمانی مؤثر باشد، با این حال گسترش گسترده آن باید همراه با احتیاط و بررسی‌های آزمایشی بیشتر باشد تا گروه‌های هدفِ پاسخ‌دهنده دقیقاً تفکیک شوند.
+                </div>
+            </div>
+        </div>
+
+        <div class="note-card">
+            <span style="font-size: 1.5rem;">💡</span>
+            <div>
+                <strong>نتیجه‌گیری گزارش:</strong>
+                هدست‌های خانگی tDCS یک گام رو به جلو در درمان‌های غیرتهاجمی هستند، اما تا رسیدن به قطعیت بالینی کامل، نیازمند تحقیقات جامع‌تر و استفاده تحت نظارت بالینی می‌باشند.
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // خط نوار پیشرفت اسکرول بالا
+        window.addEventListener('scroll', () => {
+            const doc = document.documentElement;
+            const total = doc.scrollHeight - doc.clientHeight;
+            const progress = (doc.scrollTop / total) * 100;
+            document.getElementById('read-progress').style.width = progress + '%';
+        });
+
+        // اکاردئون تعاملی با عملکرد نرم
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مجله دیجیتال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-body: #f4f8fa;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --sci-primary: #0284c7; --sci-accent: #0ea5e9; --sci-light: #e0f2fe;
+      --soc-primary: #059669; --soc-accent: #10b981; --soc-light: #d1fae5;
+      --cul-primary: #d97706; --cul-accent: #f59e0b; --cul-light: #fef3c7;
+      --pub-primary: #7c3aed; --pub-accent: #8b5cf6; --pub-light: #ede9fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; padding-bottom: 60px; }
+
+    .header-container { max-width: 1280px; margin: 20px auto 35px auto; padding: 0 20px; }
+    .banner-wrapper { position: relative; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(14, 116, 144, 0.25); border: 3px solid #ffffff; background: #0d4a57; }
+    .banner-img { width: 100%; height: 380px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .banner-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(10, 40, 50, 0.85) 0%, rgba(10, 40, 50, 0.2) 60%, transparent 100%); padding: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; }
+    .banner-title { font-size: 2.2rem; font-weight: 900; text-shadow: 0 4px 12px rgba(0,0,0,0.5); margin-bottom: 6px; }
+    .banner-subtitle { font-size: 1.05rem; font-weight: 600; color: #e0f2fe; }
+
+    .magazine-grid { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .category-column { background: var(--card-bg); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06); display: flex; flex-direction: column; justify-content: space-between; transition: all 0.35s ease; border: 1px solid rgba(226, 232, 240, 0.8); position: relative; }
+    .category-column:hover { transform: translateY(-8px); box-shadow: 0 22px 35px -10px rgba(0, 0, 0, 0.12); }
+
+    .card-header-art { position: relative; height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .sci .card-header-art { background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%); }
+    .soc .card-header-art { background: linear-gradient(135deg, #10b981 0%, #064e3b 100%); }
+    .cul .card-header-art { background: linear-gradient(135deg, #f59e0b 0%, #78350f 100%); }
+    .pub .card-header-art { background: linear-gradient(135deg, #8b5cf6 0%, #4c1d95 100%); }
+
+    .art-deco-bg { position: absolute; inset: 0; opacity: 0.15; background-size: 20px 20px; background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); }
+    .icon-badge { position: relative; width: 80px; height: 80px; border-radius: 22px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .icon-badge svg { width: 42px; height: 42px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+
+    .card-body { padding: 24px 20px; flex-grow: 1; }
+    .col-title { font-size: 1.5rem; font-weight: 900; text-align: center; margin-bottom: 18px; position: relative; padding-bottom: 10px; }
+    .sci .col-title { color: var(--sci-primary); } .soc .col-title { color: var(--soc-primary); } .cul .col-title { color: var(--cul-primary); } .pub .col-title { color: var(--pub-primary); }
+    .col-title::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 4px; border-radius: 4px; }
+    .sci .col-title::after { background: var(--sci-accent); } .soc .col-title::after { background: var(--soc-accent); } .cul .col-title::after { background: var(--cul-accent); } .pub .col-title::after { background: var(--pub-accent); }
+
+    .subtopics-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .subtopic-item a { display: flex; align-items: center; gap: 10px; padding: 11px 13px; background: #f8fafc; border-radius: 12px; text-decoration: none; color: #334155; font-weight: 700; font-size: 0.9rem; border: 1px solid #edf2f7; transition: all 0.25s ease; }
+    .subtopic-item a:hover { background: #ffffff; transform: translateX(-5px); border-color: currentColor; }
+
+    .bullet-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .sci .bullet-dot { background: var(--sci-accent); } .soc .bullet-dot { background: var(--soc-accent); } .cul .bullet-dot { background: var(--cul-accent); } .pub .bullet-dot { background: var(--pub-accent); }
+
+    /* دکمه مشاهده همه مقالات */
+    .card-footer-btn { padding: 0 20px 24px 20px; }
+    .all-articles-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 0.92rem; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    
+    .sci .all-articles-btn { background: var(--sci-light); color: var(--sci-primary); border: 1px solid rgba(2, 132, 199, 0.2); }
+    .sci .all-articles-btn:hover { background: var(--sci-primary); color: #ffffff; transform: translateY(-2px); }
+
+    .soc .all-articles-btn { background: var(--soc-light); color: var(--soc-primary); border: 1px solid rgba(5, 150, 105, 0.2); }
+    .soc .all-articles-btn:hover { background: var(--soc-primary); color: #ffffff; transform: translateY(-2px); }
+
+    .cul .all-articles-btn { background: var(--cul-light); color: var(--cul-primary); border: 1px solid rgba(217, 119, 6, 0.2); }
+    .cul .all-articles-btn:hover { background: var(--cul-primary); color: #ffffff; transform: translateY(-2px); }
+
+    .pub .all-articles-btn { background: var(--pub-light); color: var(--pub-primary); border: 1px solid rgba(124, 58, 237, 0.2); }
+    .pub .all-articles-btn:hover { background: var(--pub-primary); color: #ffffff; transform: translateY(-2px); }
+
+    @media (max-width: 1024px) { .magazine-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .magazine-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="header-container">
+    <div class="banner-wrapper">
+      <img src="Photos/Header1.png" alt="هدر مجله دیجیتال" class="banner-img">
+      <div class="banner-overlay">
+        <h1 class="banner-title">مجله دیجیتال سلامت و نوآوری</h1>
+        <p class="banner-subtitle">دستاوردهای نوین پزشکی، سلامت جامعه و آگاهی عمومی</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="magazine-grid">
+
+    <!-- ۱. ستون علمی -->
+    <section class="category-column sci">
+      <div>
+        <div class="card-header-art">
+          <div class="art-deco-bg"></div>
+          <div class="icon-badge">
+           <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- لبه دهانه ارلن -->
+  <path d="M9 3h6"></path>
+  <!-- بدنه بیرونی ارلن -->
+  <path d="M10 3v4.5l-5.3 9.3A2 2 0 0 0 6.4 20h11.2a2 2 0 0 0 1.7-3.2L14 7.5V3"></path>
+  <!-- سطح مایع صاف و شیک داخل ارلن -->
+  <line x1="7" y1="14.5" x2="17" y2="14.5"></line>
+</svg>
+
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="col-title">عـلـمـی</h2>
+          <ul class="subtopics-list">
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>آخرین دستاوردهای پزشکی</a></li>
+           <li class="subtopic-item"><a href="categories/category-science.html"><span class="bullet-dot"></span>فناوری و سلامت دیجیتال</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>هوش مصنوعی در پزشکی</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>سلامت و پیشگیری</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer-btn">
+        <a href="#" class="all-articles-btn">
+    مشاهده تمام مقالات علمی←
+</a>
+      </div>
+    </section>
+    <!-- ۳. ستون فرهنگی -->
+    <section class="category-column cul">
+      <div>
+        <div class="card-header-art">
+          <div class="art-deco-bg"></div>
+          <div class="icon-badge">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M12 18C12 18 19 15 32 20C45 15 52 18 52 18V45C52 45 45 42 32 47C19 42 12 45 12 45V18Z" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="col-title">فـرهـنـگـی</h2>
+          <ul class="subtopics-list">
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>هنر و سلامت</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>معرفی کتاب و منابع</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>ادبیات و سلامت</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>اخلاق در پزشکی</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer-btn">
+        <a href="#" class="all-articles-btn">مشاهده همه مقالات فرهنگی ←</a>
+      </div>
+    </section>
+
+    <!-- ۲. ستون اجتماعی -->
+    <section class="category-column soc">
+      <div>
+        <div class="card-header-art">
+          <div class="art-deco-bg"></div>
+          <div class="icon-badge">
+            <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="20" r="8" fill="#fff"/><path d="M18 42C18 34.2 24.2 28 32 28C39.7 28 46 34.2 46 42V45H18V42Z" fill="#fff"/></svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="col-title">اجـتـمـاعـی</h2>
+          <ul class="subtopics-list">
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>حقوق بیمار و پیگیری آن</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>سلامت جامعه و محیط</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>مسئولیت اجتماعی</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>توانمندسازی و حمایت</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer-btn">
+        <a href="#" class="all-articles-btn">مشاهده همه مقالات اجتماعی ←</a>
+      </div>
+    </section>
+
+    
+
+    <!-- ۴. ستون عمومی -->
+    <section class="category-column pub">
+      <div>
+        <div class="card-header-art">
+          <div class="art-deco-bg"></div>
+          <div class="icon-badge">
+           <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff"></polygon>
+  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+
+          </div>
+        </div>
+        <div class="card-body">
+          <h2 class="col-title">عـمـومـی</h2>
+          <ul class="subtopics-list">
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>سرمقاله</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>تقویم مناسبت‌ها</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>اینفوگرافیک‌های آموزشی</a></li>
+            <li class="subtopic-item"><a href="#"><span class="bullet-dot"></span>نظرات و پیشنهادات</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-footer-btn">
+        <a href="#" class="all-articles-btn">مشاهده همه مقالات عمومی ←</a>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
